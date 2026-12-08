@@ -1,0 +1,80 @@
+/* Derby at Dusk — page chrome and HUD. The match itself is drawn on the
+   canvas; the scoreboard, stamina bar, banner and hints are DOM so the
+   text stays crisp in screenshots. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #101a12;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f2f2e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+#stage { position: relative; width: 1280px; height: 720px; }
+#pitch { display: block; width: 1280px; height: 720px; border-radius: 6px; }
+#scoreboard {
+  position: absolute;
+  top: 8px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: rgba(8, 18, 10, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 19px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+#scoreboard #clock { color: #ffd94d; font-variant-numeric: tabular-nums; }
+#scoreboard #half { font-size: 13px; color: #bfe3c2; font-weight: 600; }
+#stamina {
+  position: absolute;
+  left: 14px; bottom: 12px;
+  width: 170px;
+  background: rgba(8, 18, 10, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #cfe8d2;
+}
+#stamina-fill {
+  height: 8px;
+  background: #7cfc00;
+  border-radius: 4px;
+  margin-bottom: 3px;
+  transition: width 0.15s linear;
+}
+#stamina-fill.low { background: #ff5a4e; }
+#banner {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+#banner.hidden { display: none; }
+.banner-big {
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #ffd94d;
+}
+.banner-sub { font-size: 22px; font-weight: 600; color: #ffffff; margin-top: 6px; }
+#hint {
+  position: absolute;
+  right: 14px; bottom: 12px;
+  background: rgba(8, 18, 10, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  color: #d8e8da;
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Derby at Dusk — make.fun soccer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="pitch" width="1280" height="720"></canvas>
+  <div id="scoreboard">
+    <span id="score">EMB 0 – 0 TEA</span>
+    <span id="clock">00:00</span>
+    <span id="half">1ST HALF</span>
+  </div>
+  <div id="stamina"><div id="stamina-fill"></div><span>STAMINA</span></div>
+  <div id="banner" class="hidden"></div>
+  <div id="hint">WASD move · X pass · C shoot · Shift sprint · Tab switch · M mute</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
